@@ -1,11 +1,6 @@
-#define SX 1111
-#define SY 1111
+#include "constants.h"
 
-// #define SX 10200
-// #define SY 10200
-
-#define TOLERANCE 0.0000001d
-#define SQ3 1.7320508075688772
+#define TOLERANCE 0.1d
 
 struct Complex {
     double x, y;

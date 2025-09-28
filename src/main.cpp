@@ -1,22 +1,9 @@
 #include <cctype>
-#include <chrono>
 #include <cstring>
 #include <iostream>
 #include <stdio.h>
 #include <stdlib.h>
-
-#define PI 3.1415926535897932
-#define TAU (PI * 2)
-#define SQ2 1.4142135623730950
-#define SQ3 1.7320508075688772
-#define PHI 1.6180339887498948
-
-#define SX 1111
-#define SY 1111
-
-// #define SX 10200
-// #define SY 10200
-#define BPL ((SX * 3 + 3) & ~3)
+#include "constants.h"
 
 extern "C" void drawit(double gr_r[SY * SX],
                        double gr_g[SY * SX],
@@ -41,7 +28,7 @@ double* gr_b = gr + 2 * SY * SX + 1;
 // double* gr_b = new double[SY * SX];
 
 void printUsage(char *argv[]) {
-    std::cout << "Usage: " << argv[0] << " <exponent>\n";
+    std::cout << "Usage: " << argv[0] << " <n>\n";
 }
 
 int main(int argc, char *argv[]) {
@@ -68,14 +55,7 @@ int main(int argc, char *argv[]) {
         return 0;
     }
 
-
-    // auto start = std::chrono::high_resolution_clock::now();
-
     drawit(gr_r, gr_g, gr_b, n);
-
-    // auto end = std::chrono::high_resolution_clock::now();
-    // std::chrono::duration<double, std::milli> duration = end - start;
-    // std::cout << "Execution time: " << duration.count() << " ms\n";
 
     p = bhdr + 2;
     *p++ = x = 54 + BPL * SY;
@@ -92,7 +72,7 @@ int main(int argc, char *argv[]) {
     *p++ = x >>= 8;
     *p = x >>= 8;
 
-    if (!(o = fopen("newtroot.bmp", "wb"))) {
+    if (!(o = fopen("newton.bmp", "wb"))) {
         printf("Couldn't open output file.\n");
         return 0;
     }
